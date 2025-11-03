@@ -8,6 +8,10 @@ function getComputerChoice() {
 	}
 }
 
+function getHumanChoice() {
+	return (window.prompt("Enter either rock, paper or scissors"));
+}
+
 /* ************************************************************************** */
 /*                          TEST: getComputerChoice()                         */
 /* ************************************************************************** */
@@ -24,4 +28,22 @@ function test_getComputerChoice() {
 	}
 }
 
+/* ************************************************************************** */
+/*                           TEST: getHumanChoice()                           */
+/* ************************************************************************** */
+/**
+ * Display the return value of the function getHumanChoice()
+ * Should return null if the user cancel the prompt
+ * Should return an empty string if OK is clicked while writing nothing
+ * Should return the user input as a string if OK is clicked while writing something
+ */
+function test_getHumanChoice() {
+	console.log("TEST : getHumanChoice()");
+	console.log(getHumanChoice());
+}
+
+/* ************************************************************************** */
+/*                                 TEST CALLS                                 */
+/* ************************************************************************** */
 test_getComputerChoice();
+test_getHumanChoice();
