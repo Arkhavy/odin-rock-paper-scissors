@@ -16,8 +16,8 @@ function getHumanChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
-	console.log("humanChoice : ", humanChoice);
-	console.log("computerChoice : ", computerChoice);
+	// console.log("humanChoice : ", humanChoice);
+	// console.log("computerChoice : ", computerChoice);
 	if (humanChoice === computerChoice) {
 		console.log(`It's a draw ! You used ${humanChoice} against the computer's ${computerChoice} !`);
 		return;
@@ -70,6 +70,13 @@ function test_getHumanChoice() {
 /* ************************************************************************** */
 // test_getComputerChoice();
 // test_getHumanChoice();
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection);
+
+function playGame() {
+	for (let i = 0; i < 5; i++) {
+		const humanSelection = getHumanChoice();
+		const computerSelection = getComputerChoice();
+		playRound(humanSelection, computerSelection);
+	}
+}
+
+playGame();
