@@ -1,15 +1,38 @@
+let computerScore = 0;
+let humanScore = 0;
+
 function getComputerChoice() {
 	const randomNumber = Math.floor(Math.random() * 3);
 	switch (randomNumber) {
-		case 0: return ("Rock");
-		case 1: return ("Paper");
-		case 2: return ("Scissors");
+		case 0: return ("rock");
+		case 1: return ("paper");
+		case 2: return ("scissors");
 		default: return ("This should never happen");
 	}
 }
 
 function getHumanChoice() {
-	return (window.prompt("Enter either rock, paper or scissors"));
+	return (window.prompt("Enter either rock, paper or scissors").toLowerCase());
+}
+
+function playRound(humanChoice, computerChoice) {
+	console.log("humanChoice : ", humanChoice);
+	console.log("computerChoice : ", computerChoice);
+	if (humanChoice === computerChoice) {
+		console.log(`It's a draw ! You used ${humanChoice} against the computer's ${computerChoice} !`);
+		return;
+	}
+
+	if ((humanChoice === "rock" && computerChoice === "scissors")
+		|| (humanChoice === "scissors" && computerChoice === "paper")
+		|| (humanChoice === "paper" && computerChoice === "rock")) {
+		console.log(`You win ! You used ${humanChoice} against the computer's ${computerChoice} !`);
+		humanScore++;
+	} else {
+		console.log(`You lose ! the computer used ${computerChoice} against your ${humanChoice} !`);
+		computerScore++;
+	}
+	console.log(`Scores : You ${humanScore} VS ${computerScore} computer`);
 }
 
 /* ************************************************************************** */
@@ -45,5 +68,8 @@ function test_getHumanChoice() {
 /* ************************************************************************** */
 /*                                 TEST CALLS                                 */
 /* ************************************************************************** */
-test_getComputerChoice();
-test_getHumanChoice();
+// test_getComputerChoice();
+// test_getHumanChoice();
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+playRound(humanSelection, computerSelection);
