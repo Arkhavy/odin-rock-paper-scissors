@@ -16,24 +16,51 @@ function getHumanChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
+	const fightResultPara = document.getElementById("fightResultPara");
+	const scorePara = document.getElementById("scorePara");
+	const winnerPara = document.getElementById("winnerPara");
+	winnerPara.textContent = "";
+
 	// console.log("humanChoice : ", humanChoice);
 	// console.log("computerChoice : ", computerChoice);
 	if (humanChoice === computerChoice) {
-		console.log(`It's a draw ! You used ${humanChoice} against the computer's ${computerChoice} !`);
+		fightResultPara.textContent = `It's a draw ! You used ${humanChoice} against the computer's ${computerChoice} !`;
 		return;
 	}
 
 	if ((humanChoice === "rock" && computerChoice === "scissors")
 		|| (humanChoice === "scissors" && computerChoice === "paper")
 		|| (humanChoice === "paper" && computerChoice === "rock")) {
-		console.log(`You win ! You used ${humanChoice} against the computer's ${computerChoice} !`);
+		fightResultPara.textContent = `You win ! You used ${humanChoice} against the computer's ${computerChoice} !`;
 		humanScore++;
 	} else {
-		console.log(`You lose ! the computer used ${computerChoice} against your ${humanChoice} !`);
+		fightResultPara.textContent = `You lose ! the computer used ${computerChoice} against your ${humanChoice} !`;
 		computerScore++;
 	}
-	console.log(`Scores : You ${humanScore} VS ${computerScore} computer`);
+	scorePara.textContent = `Scores : You ${humanScore} VS ${computerScore} computer`;
+
+	if (humanScore === 5 && computerScore < 5) {
+		winnerPara.textContent = `You win ! You reached ${humanScore} points before the computer that has ${computerScore} !`;
+		humanScore = 0;
+		computerScore = 0;
+	} else if (computerScore === 5 && humanScore < 5) {
+		winnerPara.textContent = `You lose ! The computer reached ${computerScore} points before you that has ${humanScore} !`;
+		humanScore = 0;
+		computerScore = 0;
+	}
 }
+
+const rockButton = document.getElementById("rockButton");
+const paperButton = document.getElementById("paperButton");
+const scissorsButton = document.getElementById("scissorsButton");
+const buttonList = [rockButton, paperButton, scissorsButton];
+
+buttonList.forEach((button) => {
+	button.addEventListener("click", () => {
+		playRound(button.textContent, getComputerChoice());
+	});
+});
+
 
 /* ************************************************************************** */
 /*                          TEST: getComputerChoice()                         */
@@ -79,4 +106,4 @@ function playGame() {
 	}
 }
 
-playGame();
+// playGame();
